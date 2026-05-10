@@ -1,21 +1,7 @@
 import { useState, useCallback, useEffect, createContext, useContext, type ReactNode } from 'react';
 import { deriveAccentColors } from '../utils/color';
 
-const THEME_STORAGE_KEY = 'linkverse_theme';
-
-function loadTheme(): ThemeConfig | null {
-  try {
-    const raw = localStorage.getItem(THEME_STORAGE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw);
-    if (typeof parsed.accentR === 'number' && typeof parsed.accentG === 'number' && typeof parsed.accentB === 'number') {
-      return parsed as ThemeConfig;
-    }
-    return null;
-  } catch {
-    return null;
-  }
-}
+const DEFAULT_ACCENT: [number, number, number] = [107, 63, 160];
 
 interface ThemeConfig {
   accentR: number;
@@ -48,28 +34,34 @@ function removeColors() {
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [accent, setAccent] = useState<[number, number, number]>(() => {
-    const saved = loadTheme();
-    return saved ? [saved.accentR, saved.accentG, saved.accentB] : [107, 63, 160];
-  });
+  const [accent, setAccent] = useState<[number, number, number]>(DEFAULT_ACCENT);
 
   useEffect(() => {
-    const saved = loadTheme();
-    if (saved) {
-      applyColors(saved.accentR, saved.accentG, saved.accentB);
-    }
+    fetch('/api/theme')
+      .then(res => res.json())
+      .then((data: ThemeConfig) => {
+        const r = data.accentR, g = data.accentG, b = data.accentB;
+        if (r === DEFAULT_ACCENT[0] && g === DEFAULT_ACCENT[1] && b === DEFAULT_ACCENT[2]) return;
+        setAccent([r, g, b]);
+        applyColors(r, g, b);
+      })
+      .catch(() => {});
   }, []);
 
   const setAccentColor = useCallback((r: number, g: number, b: number) => {
     setAccent([r, g, b]);
     applyColors(r, g, b);
-    localStorage.setItem(THEME_STORAGE_KEY, JSON.stringify({ accentR: r, accentG: g, accentB: b }));
+    fetch('/api/theme', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ accentR: r, accentG: g, accentB: b }),
+    }).catch(() => {});
   }, []);
 
   const resetAccentColor = useCallback(() => {
-    setAccent([107, 63, 160]);
+    setAccent(DEFAULT_ACCENT);
     removeColors();
-    localStorage.removeItem(THEME_STORAGE_KEY);
+    fetch('/api/theme', { method: 'DELETE' }).catch(() => {});
   }, []);
 
   return (

@@ -35,7 +35,7 @@ spec:
     spec:
       containers:
         - name: linkverse
-          image: vbblszh0338735/linkverse:v1.0.1
+          image: vbblszh0338735/linkverse:v1.0.2
           ports:
             - containerPort: 3001
           env:
