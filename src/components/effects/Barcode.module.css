@@ -1,0 +1,20 @@
+.barcodeWrapper {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-text-muted);
+  opacity: 0.35;
+}
+
+.barcodeSvg {
+  width: 100px;
+  height: 24px;
+}
+
+.serial {
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}

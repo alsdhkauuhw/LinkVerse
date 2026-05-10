@@ -1,0 +1,16 @@
+.noise {
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: var(--z-overlay-noise);
+  opacity: 0.5;
+  image-rendering: pixelated;
+  mix-blend-mode: overlay;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .noise { display: none; }
+}

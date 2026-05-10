@@ -1,0 +1,617 @@
+.infoPanel {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr 160px 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 3px;
+  padding: 0 60px;
+  margin-bottom: 48px;
+  z-index: var(--z-cards);
+}
+
+/* ── Panel 1: Time ─────────────────────── */
+.timePanel {
+  grid-column: 1 / 2;
+  grid-row: 1 / 3;
+  background: var(--color-bg-card);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--color-border);
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  min-height: 180px;
+}
+
+.timePanelInner {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 2;
+  position: relative;
+}
+
+.timeLabel {
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.timeDisplay {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.timeZone {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  color: var(--color-violet-light);
+  letter-spacing: 0.15em;
+}
+
+.timePanelDeco {
+  position: absolute;
+  bottom: -15px;
+  right: -5px;
+  z-index: 1;
+}
+
+.timePanelNum {
+  font-family: var(--font-display);
+  font-size: 8rem;
+  font-weight: 900;
+  color: var(--color-text-primary);
+  opacity: 0.03;
+  line-height: 1;
+}
+
+/* ── Panel 2: Date ─────────────────────── */
+.datePanel {
+  grid-column: 2 / 3;
+  grid-row: 1 / 2;
+  background: var(--color-bg-card);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--color-border);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dateBig {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.dateDay {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  font-weight: 900;
+  line-height: 0.85;
+  color: var(--color-text-primary);
+}
+
+.dateRight {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-bottom: 4px;
+}
+
+.dateMonth {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-violet-light);
+  letter-spacing: 0.15em;
+}
+
+.dateYear {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.1em;
+}
+
+.dateBottom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.1em;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border);
+}
+
+.dateSep {
+  color: var(--color-text-muted);
+}
+
+.dateWeekday {
+  font-weight: 600;
+}
+
+.dateWeekdayJP {
+  font-family: var(--font-serif);
+  letter-spacing: 0.2em;
+}
+
+.dateISO {
+  color: var(--color-text-muted);
+}
+
+/* ── Panel 3: Solar term ───────────────── */
+.solarPanel {
+  grid-column: 3 / 4;
+  grid-row: 1 / 3;
+  background: var(--color-accent-deep-a12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--color-accent-a12);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.solarLabel {
+  font-family: var(--font-serif);
+  font-size: 0.6rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.3em;
+  writing-mode: horizontal-tb;
+}
+
+.solarCurrent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  justify-content: center;
+}
+
+.solarKanji {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  writing-mode: vertical-rl;
+  letter-spacing: 0.2em;
+}
+
+.solarKana {
+  font-family: var(--font-serif);
+  font-size: 0.55rem;
+  color: var(--color-violet-light);
+  letter-spacing: 0.15em;
+}
+
+.solarNext {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-accent-a10);
+  width: 100%;
+}
+
+.solarNextLabel {
+  font-family: var(--font-mono);
+  font-size: 0.45rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.2em;
+}
+
+.solarNextName {
+  font-family: var(--font-serif);
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.15em;
+}
+
+.solarNextDays {
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  color: var(--color-violet-light);
+  letter-spacing: 0.1em;
+}
+
+.solarDeco {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120px;
+  height: 120px;
+  border: 1px solid var(--color-accent-a4);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* ── Panel 4: Weather ──────────────────── */
+.weatherPanel {
+  grid-column: 4 / 5;
+  grid-row: 1 / 2;
+  background: var(--color-bg-card);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--color-border);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+}
+
+.weatherTop {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.weatherIcon {
+  font-size: 2rem;
+  filter: grayscale(0.3);
+}
+
+.weatherTemp {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 900;
+  line-height: 0.9;
+  color: var(--color-text-primary);
+}
+
+.weatherDesc {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.weatherMeta {
+  display: flex;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.05em;
+  padding-top: 6px;
+  border-top: 1px solid var(--color-border);
+}
+
+.weatherCity {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.1em;
+}
+
+.weatherCityDot {
+  color: var(--color-violet-light);
+  font-size: 0.4rem;
+}
+
+.weatherLabel {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.45rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.2em;
+  opacity: 0.5;
+}
+
+.weatherLoading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 0;
+}
+
+.weatherLoadingText {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.1em;
+  animation: cursor-blink 1s steps(1) infinite;
+}
+
+.weatherLoadingDot {
+  color: var(--color-violet-light);
+  font-size: 0.4rem;
+  animation: cursor-blink 0.6s steps(1) infinite;
+}
+
+.weatherError {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--color-danger);
+  letter-spacing: 0.1em;
+}
+
+/* ── Panel 5: Status ───────────────────── */
+.statusPanel {
+  grid-column: 5 / 6;
+  grid-row: 1 / 2;
+  background: var(--color-accent-deep-a8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--color-accent-a8);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+.statusGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.statusItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+}
+
+.statusDot {
+  width: 5px;
+  height: 5px;
+  background: var(--color-text-muted);
+  display: inline-block;
+}
+
+.statusDotActive {
+  width: 5px;
+  height: 5px;
+  background: var(--color-violet-neon);
+  display: inline-block;
+  box-shadow: 0 0 6px var(--color-violet-neon);
+}
+
+.statusKey {
+  color: var(--color-text-muted);
+  min-width: 32px;
+}
+
+.statusVal {
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.statusLabel {
+  font-family: var(--font-mono);
+  font-size: 0.45rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.2em;
+  opacity: 0.5;
+  text-align: right;
+}
+
+/* ── Panel 6: Festivals ────────────────── */
+.festivalPanel {
+  grid-column: 4 / 6;
+  grid-row: 2 / 3;
+  background: var(--color-bg-card);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--color-border);
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.festivalLabel {
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.2em;
+}
+
+.festivalList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.festivalItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 0;
+}
+
+.festivalItem:not(:last-child) {
+  border-bottom: 1px solid rgba(149, 144, 168, 0.06);
+  padding-bottom: 8px;
+}
+
+.festivalDays {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--color-violet-neon);
+  min-width: 40px;
+  letter-spacing: 0.05em;
+}
+
+.festivalInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.festivalName {
+  font-family: var(--font-serif);
+  font-size: 0.8rem;
+  color: var(--color-text-primary);
+  letter-spacing: 0.1em;
+}
+
+.festivalNameEN {
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ── Additional weather panel (5th col, 1st row) ── */
+/* Reserved for future use or auto-fill */
+
+/* ── Connecting lines ──────────────────── */
+.connectLine1 {
+  position: absolute;
+  top: 50%;
+  left: 60px;
+  width: calc(100% - 120px);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-accent-a5) 20%,
+    var(--color-accent-a10) 50%,
+    var(--color-accent-a5) 80%,
+    transparent
+  );
+  transform-origin: left center;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.connectLine2 {
+  position: absolute;
+  top: 0;
+  left: calc(60px + 50%);
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(149, 144, 168, 0.04) 30%,
+    rgba(149, 144, 168, 0.06) 50%,
+    rgba(149, 144, 168, 0.04) 70%,
+    transparent
+  );
+  transform-origin: top center;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Responsive ────────────────────────── */
+@media (max-width: 1200px) {
+  .infoPanel {
+    grid-template-columns: 1fr 1fr 140px 1fr;
+    padding: 0 32px;
+  }
+
+  .statusPanel {
+    display: none;
+  }
+
+  .festivalPanel {
+    grid-column: 3 / 5;
+  }
+}
+
+@media (max-width: 900px) {
+  .infoPanel {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+    gap: 2px;
+  }
+
+  .timePanel {
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+    min-height: auto;
+  }
+
+  .datePanel {
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
+  }
+
+  .solarPanel {
+    grid-column: 1 / 2;
+    grid-row: 2 / 3;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .solarKanji {
+    writing-mode: horizontal-tb;
+    font-size: 1.6rem;
+  }
+
+  .weatherPanel {
+    grid-column: 2 / 3;
+    grid-row: 2 / 3;
+  }
+
+  .statusPanel {
+    display: none;
+  }
+
+  .festivalPanel {
+    grid-column: 1 / 3;
+    grid-row: 3 / 4;
+  }
+
+  .connectLine1,
+  .connectLine2 {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .infoPanel {
+    grid-template-columns: 1fr;
+    padding: 0 16px;
+  }
+
+  .timePanel,
+  .datePanel,
+  .solarPanel,
+  .weatherPanel,
+  .festivalPanel,
+  .statusPanel {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .statusPanel {
+    display: flex;
+  }
+}

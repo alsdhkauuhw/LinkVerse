@@ -1,0 +1,91 @@
+.glitchWrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.glitchBase {
+  position: relative;
+  z-index: 1;
+}
+
+.glitchLayer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.layerR { color: var(--color-glitch-r); }
+.layerB { color: var(--color-glitch-b); }
+.layerV { color: var(--color-glitch-v); }
+
+/* Subtle */
+.hoverTrigger.subtle:hover .layerR,
+.active.subtle .layerR {
+  animation: glitch-1 0.3s steps(3) both;
+  opacity: 0.6;
+}
+.hoverTrigger.subtle:hover .layerB,
+.active.subtle .layerB {
+  animation: glitch-2 0.3s steps(3) 0.03s both;
+  opacity: 0.5;
+}
+
+/* Medium */
+.hoverTrigger.medium:hover .layerR,
+.active.medium .layerR {
+  animation: glitch-1 0.25s steps(2) infinite;
+  opacity: 0.8;
+}
+.hoverTrigger.medium:hover .layerB,
+.active.medium .layerB {
+  animation: glitch-2 0.25s steps(2) 0.05s infinite;
+  opacity: 0.7;
+}
+.hoverTrigger.medium:hover .layerV,
+.active.medium .layerV {
+  animation: glitch-1 0.3s steps(3) 0.08s infinite;
+  opacity: 0.4;
+}
+.hoverTrigger.medium:hover .glitchBase,
+.active.medium .glitchBase {
+  animation: glitch-skew 0.3s steps(2) both;
+}
+
+/* Heavy */
+.hoverTrigger.heavy:hover .layerR,
+.active.heavy .layerR {
+  animation: glitch-1 0.15s steps(1) infinite;
+  opacity: 1;
+}
+.hoverTrigger.heavy:hover .layerB,
+.active.heavy .layerB {
+  animation: glitch-2 0.15s steps(1) 0.03s infinite;
+  opacity: 0.9;
+}
+.hoverTrigger.heavy:hover .layerV,
+.active.heavy .layerV {
+  animation: glitch-1 0.2s steps(1) 0.06s infinite;
+  opacity: 0.7;
+}
+.hoverTrigger.heavy:hover .glitchBase,
+.active.heavy .glitchBase {
+  animation: glitch-skew 0.15s steps(1) infinite;
+}
+.hoverTrigger.heavy:hover,
+.active.heavy {
+  text-shadow:
+    2px 0 var(--color-glitch-r),
+    -2px 0 var(--color-glitch-b),
+    0 2px var(--color-glitch-v);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glitchLayer { display: none; }
+  .hoverTrigger:hover .glitchBase,
+  .active .glitchBase { animation: none; }
+}

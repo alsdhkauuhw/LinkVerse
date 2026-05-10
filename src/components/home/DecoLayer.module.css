@@ -1,0 +1,276 @@
+.layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: var(--z-bg-deco);
+  overflow: hidden;
+}
+
+/* ── Crop marks ─────────────────────────── */
+.cropMark {
+  position: fixed;
+  z-index: var(--z-bg-deco);
+}
+
+.cropMark::before,
+.cropMark::after {
+  content: '';
+  position: absolute;
+  background: rgba(149, 144, 168, 0.12);
+}
+
+.cropTL {
+  top: 20px;
+  left: 20px;
+}
+.cropTL::before {
+  width: 24px;
+  height: 1px;
+  top: 0;
+  left: 0;
+}
+.cropTL::after {
+  width: 1px;
+  height: 24px;
+  top: 0;
+  left: 0;
+}
+
+.cropTR {
+  top: 20px;
+  right: 20px;
+}
+.cropTR::before {
+  width: 24px;
+  height: 1px;
+  top: 0;
+  right: 0;
+}
+.cropTR::after {
+  width: 1px;
+  height: 24px;
+  top: 0;
+  right: 0;
+}
+
+.cropBL {
+  bottom: 20px;
+  left: 20px;
+}
+.cropBL::before {
+  width: 24px;
+  height: 1px;
+  bottom: 0;
+  left: 0;
+}
+.cropBL::after {
+  width: 1px;
+  height: 24px;
+  bottom: 0;
+  left: 0;
+}
+
+.cropBR {
+  bottom: 20px;
+  right: 20px;
+}
+.cropBR::before {
+  width: 24px;
+  height: 1px;
+  bottom: 0;
+  right: 0;
+}
+.cropBR::after {
+  width: 1px;
+  height: 24px;
+  bottom: 0;
+  right: 0;
+}
+
+/* ── Registration marks ─────────────────── */
+.regMark {
+  position: fixed;
+  font-size: 0.55rem;
+  color: rgba(149, 144, 168, 0.1);
+  z-index: var(--z-bg-deco);
+  user-select: none;
+}
+
+.regTop {
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.regBottom {
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.regLeft {
+  top: 50%;
+  left: 20px;
+  transform: translateY(-50%);
+}
+
+.regRight {
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+}
+
+/* ── Margin annotations ─────────────────── */
+.marginNote {
+  position: fixed;
+  font-family: var(--font-mono);
+  font-size: 0.45rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.18em;
+  z-index: var(--z-bg-deco);
+  user-select: none;
+  white-space: nowrap;
+}
+
+/* ── Page numbers ───────────────────────── */
+.pageNum {
+  position: fixed;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--color-text-primary);
+  z-index: var(--z-bg-deco);
+  user-select: none;
+}
+
+/* ── Fold line ──────────────────────────── */
+.foldLine {
+  position: fixed;
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0px,
+    transparent 6px,
+    rgba(149, 144, 168, 0.06) 6px,
+    rgba(149, 144, 168, 0.06) 12px
+  );
+  transform-origin: top center;
+  z-index: var(--z-bg-deco);
+}
+
+/* ── Existing styles ────────────────────── */
+.kanji {
+  position: absolute;
+  font-family: var(--font-serif);
+  font-weight: 900;
+  color: var(--color-text-primary);
+  user-select: none;
+  line-height: 0.85;
+  will-change: transform;
+}
+
+.hugeText {
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: clamp(8rem, 18vw, 16rem);
+  font-weight: 900;
+  font-style: italic;
+  color: var(--color-text-primary);
+  user-select: none;
+  line-height: 0.9;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.hLine {
+  position: absolute;
+  height: 1px;
+  background: var(--color-accent-a5);
+  transform-origin: left center;
+}
+
+.vLine {
+  position: absolute;
+  width: 1px;
+  background: rgba(149, 144, 168, 0.05);
+  transform-origin: top center;
+}
+
+.transRect {
+  position: absolute;
+  background: var(--color-accent-deep-a4);
+  border: 1px solid var(--color-accent-a4);
+}
+
+.fragment {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.barcodePos {
+  position: absolute;
+}
+
+.marker {
+  position: absolute;
+  color: var(--color-violet-light);
+  user-select: none;
+  opacity: 0.3;
+}
+
+.tearLine {
+  position: absolute;
+  top: 40%;
+  left: -5%;
+  width: 110%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--color-accent-a8) 10%,
+    rgba(255, 255, 255, 0.03) 30%,
+    transparent 35%,
+    var(--color-accent-a5) 50%,
+    transparent 55%,
+    rgba(255, 255, 255, 0.02) 70%,
+    var(--color-accent-a8) 90%,
+    transparent 100%
+  );
+  transform: rotate(-2deg);
+  transform-origin: left center;
+}
+
+@media (max-width: 768px) {
+  .marginNote {
+    display: none;
+  }
+
+  .cropMark {
+    display: none;
+  }
+
+  .regMark {
+    display: none;
+  }
+
+  .foldLine {
+    display: none;
+  }
+
+  .pageNum {
+    display: none;
+  }
+}

@@ -1,0 +1,122 @@
+.editor {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 24px;
+  border-top: 1px solid var(--color-border);
+  background: rgba(10, 8, 18, 0.5);
+}
+
+.editorTitle {
+  color: var(--color-violet-light);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  margin-bottom: 20px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 14px;
+}
+
+.label {
+  color: var(--color-text-muted);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.input {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-primary);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  padding: 6px 0;
+  transition: border-color 0.2s;
+  width: 100%;
+}
+
+.input:focus {
+  border-bottom-color: var(--color-violet);
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.4;
+}
+
+.select {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-primary);
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  padding: 6px 8px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.select option {
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 80px;
+  gap: 16px;
+}
+
+.emojiInput {
+  text-align: center;
+  font-size: 1.2rem;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.commitBtn {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--color-violet-neon);
+  border: 1px solid var(--color-violet-deep);
+  padding: 8px 20px;
+  transition: all 0.2s;
+}
+
+.commitBtn:hover {
+  background: var(--color-accent-a10);
+  border-color: var(--color-violet-neon);
+  box-shadow: 0 0 12px var(--color-violet-glow);
+}
+
+.cancelBtn {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+  padding: 8px 20px;
+  transition: all 0.2s;
+}
+
+.cancelBtn:hover {
+  color: var(--color-text-primary);
+  border-color: var(--color-text-secondary);
+}
+
+.message {
+  margin-top: 16px;
+  color: var(--color-violet-neon);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  animation: text-reveal 0.3s ease-out;
+}

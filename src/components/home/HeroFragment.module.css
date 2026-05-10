@@ -1,0 +1,369 @@
+.hero {
+  position: relative;
+  padding: 100px 60px 60px;
+  min-height: 80vh;
+  overflow: hidden;
+  z-index: var(--z-cards);
+}
+
+/* Magazine issue badge */
+.issueBadge {
+  position: absolute;
+  top: 24px;
+  left: 60px;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  border-bottom: 1px solid rgba(149, 144, 168, 0.15);
+  padding-bottom: 8px;
+}
+
+.issueVol {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.2em;
+}
+
+.issueNum {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 900;
+  line-height: 0.85;
+  color: var(--color-text-primary);
+  opacity: 0.7;
+}
+
+.issueSeason {
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.15em;
+  margin-left: 8px;
+}
+
+/* Massive background numbers */
+.bgNumber {
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: clamp(20rem, 45vw, 50rem);
+  font-weight: 900;
+  line-height: 0.8;
+  color: var(--color-text-primary);
+  pointer-events: none;
+  user-select: none;
+}
+
+.bgNumberAlt {
+  font-family: var(--font-serif);
+}
+
+/* Top editorial strip */
+.topStrip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 40px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.stripLabel {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.stripDot {
+  color: var(--color-violet);
+  font-size: 0.4rem;
+}
+
+/* Title block */
+.titleBlock {
+  position: relative;
+  margin-bottom: 32px;
+}
+
+.titleLine1 {
+  display: flex;
+  align-items: baseline;
+  gap: 0;
+}
+
+.titleLine2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0;
+  margin-top: -20px;
+  margin-left: 80px;
+}
+
+.titleChar {
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 14vw, 12rem);
+  font-weight: 900;
+  line-height: 0.85;
+  color: var(--color-text-primary);
+  display: inline-block;
+  will-change: transform;
+  letter-spacing: -0.02em;
+}
+
+.titleChar2 {
+  font-family: var(--font-sans);
+  font-size: clamp(4rem, 11vw, 9rem);
+  font-weight: 700;
+  line-height: 0.9;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-text-primary);
+  display: inline-block;
+  will-change: transform;
+  letter-spacing: 0.05em;
+}
+
+.accentJP {
+  position: absolute;
+  top: 10px;
+  right: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--color-violet-light);
+  writing-mode: vertical-rl;
+  letter-spacing: 0.3em;
+}
+
+.accentEN {
+  position: absolute;
+  bottom: -10px;
+  left: 10px;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 900;
+  font-style: italic;
+  color: var(--color-text-primary);
+  letter-spacing: 0.15em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Subtitle */
+.subtitleBlock {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+  margin-top: 48px;
+}
+
+.subtitleLine {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--color-violet-deep),
+    var(--color-border),
+    transparent
+  );
+}
+
+.subtitle {
+  font-family: var(--font-serif);
+  font-size: clamp(0.85rem, 1.8vw, 1.2rem);
+  color: var(--color-text-secondary);
+  letter-spacing: 0.4em;
+  white-space: nowrap;
+}
+
+/* TOC strip — magazine table of contents */
+.tocStrip {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.tocItem {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.tocNum {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: var(--color-violet-light);
+  opacity: 0.5;
+  line-height: 1;
+}
+
+.tocText {
+  font-family: var(--font-serif);
+  font-size: 0.7rem;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.15em;
+}
+
+.tocDivider {
+  width: 20px;
+  height: 1px;
+  background: var(--color-border);
+  flex-shrink: 0;
+}
+
+/* Deco strip */
+.decoStrip {
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--color-violet-neon),
+    var(--color-violet-deep) 40%,
+    transparent 80%
+  );
+  transform-origin: left center;
+  margin-bottom: 16px;
+  box-shadow: 0 0 15px var(--color-violet-glow);
+}
+
+/* Info bar */
+.infoBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* Glass panel */
+.glassPanel {
+  position: absolute;
+  top: 100px;
+  right: 60px;
+  width: 180px;
+  padding: 20px;
+  background: var(--color-bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-accent-a15);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.glassPanelNum {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--color-violet-light);
+  opacity: 0.3;
+}
+
+.glassPanelText {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.glassPanelSub {
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.3em;
+}
+
+/* Geometric lines */
+.geoLine1 {
+  position: absolute;
+  top: 30%;
+  left: 0;
+  width: 40%;
+  height: 1px;
+  background: var(--color-accent-a10);
+  transform-origin: left;
+}
+
+.geoLine2 {
+  position: absolute;
+  top: 10%;
+  right: 240px;
+  width: 1px;
+  height: 60%;
+  background: rgba(149, 144, 168, 0.08);
+  transform-origin: top;
+}
+
+.geoLine3 {
+  position: absolute;
+  bottom: 20%;
+  right: 0;
+  width: 30%;
+  height: 1px;
+  background: var(--color-accent-a8);
+  transform-origin: right;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 70px 20px 40px;
+    min-height: auto;
+  }
+
+  .issueBadge {
+    left: 20px;
+    top: 16px;
+  }
+
+  .issueNum {
+    font-size: 1.6rem;
+  }
+
+  .titleLine2 {
+    margin-left: 20px;
+    margin-top: -8px;
+  }
+
+  .accentJP {
+    display: none;
+  }
+
+  .accentEN {
+    font-size: 2rem;
+    opacity: 0.08;
+  }
+
+  .glassPanel {
+    display: none;
+  }
+
+  .subtitleBlock {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .subtitle {
+    letter-spacing: 0.15em;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .tocStrip {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .infoBar {
+    gap: 12px;
+  }
+}

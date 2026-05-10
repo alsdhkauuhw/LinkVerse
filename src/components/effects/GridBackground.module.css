@@ -1,0 +1,72 @@
+.grid {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: var(--z-bg-pattern);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(var(--color-accent-neon-r), var(--color-accent-neon-g), var(--color-accent-neon-b), 0.025) 0px,
+      rgba(var(--color-accent-neon-r), var(--color-accent-neon-g), var(--color-accent-neon-b), 0.025) 1px,
+      transparent 1px,
+      transparent 80px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(var(--color-accent-neon-r), var(--color-accent-neon-g), var(--color-accent-neon-b), 0.025) 0px,
+      rgba(var(--color-accent-neon-r), var(--color-accent-neon-g), var(--color-accent-neon-b), 0.025) 1px,
+      transparent 1px,
+      transparent 80px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(149, 144, 168, 0.012) 0px,
+      rgba(149, 144, 168, 0.012) 1px,
+      transparent 1px,
+      transparent 20px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(149, 144, 168, 0.012) 0px,
+      rgba(149, 144, 168, 0.012) 1px,
+      transparent 1px,
+      transparent 20px
+    );
+}
+
+.grid::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--color-accent-a8) 20%,
+    var(--color-accent-a12) 50%,
+    var(--color-accent-a8) 80%,
+    transparent 100%
+  );
+}
+
+.grid::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    var(--color-accent-a5) 30%,
+    var(--color-accent-a10) 50%,
+    var(--color-accent-a5) 70%,
+    transparent 100%
+  );
+}

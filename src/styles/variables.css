@@ -1,0 +1,80 @@
+:root {
+  /* Core palette: black/white + deep violet + cold gray */
+  --color-bg-primary: #050508;
+  --color-bg-secondary: #0a0a12;
+  --color-bg-tertiary: #111118;
+  --color-bg-card: rgba(15, 12, 25, 0.65);
+  --color-bg-card-hover: rgba(25, 18, 45, 0.85);
+  --color-bg-glass: rgba(15, 12, 30, 0.45);
+
+  /* Violet accent spectrum */
+  --color-violet-deep: #2d1b69;
+  --color-violet: #6b3fa0;
+  --color-violet-light: #9d6dd7;
+  --color-violet-glow: rgba(107, 63, 160, 0.25);
+  --color-violet-neon: #b44dff;
+
+  /* Cold grays */
+  --color-gray-100: #f0eef5;
+  --color-gray-200: #c8c4d4;
+  --color-gray-300: #9590a8;
+  --color-gray-400: #6e6888;
+  --color-gray-500: #4a4560;
+  --color-gray-600: #2e2a3d;
+  --color-gray-700: #1a1825;
+
+  /* Semantic */
+  --color-text-primary: #f0eef5;
+  --color-text-secondary: #9590a8;
+  --color-text-muted: #4a4560;
+  --color-text-accent: #b44dff;
+  --color-border: rgba(149, 144, 168, 0.12);
+  --color-border-hover: rgba(180, 77, 255, 0.4);
+  --color-glow: rgba(107, 63, 160, 0.15);
+  --color-glitch-r: rgba(255, 20, 80, 0.7);
+  --color-glitch-b: rgba(60, 120, 255, 0.7);
+  --color-glitch-v: rgba(180, 77, 255, 0.6);
+  --color-danger: #ff3366;
+  --color-success: #00ff88;
+  --color-console-green: #00ff88;
+  --color-console-dim: #006633;
+
+  /* Accent alpha variants (overridden by ThemeProvider) */
+  --color-accent-a4: rgba(107, 63, 160, 0.04);
+  --color-accent-a5: rgba(107, 63, 160, 0.05);
+  --color-accent-a8: rgba(107, 63, 160, 0.08);
+  --color-accent-a10: rgba(107, 63, 160, 0.1);
+  --color-accent-a12: rgba(107, 63, 160, 0.12);
+  --color-accent-a15: rgba(107, 63, 160, 0.15);
+  --color-accent-a20: rgba(107, 63, 160, 0.2);
+  --color-accent-a30: rgba(107, 63, 160, 0.3);
+  --color-accent-deep-a4: rgba(45, 27, 105, 0.04);
+  --color-accent-deep-a8: rgba(45, 27, 105, 0.08);
+  --color-accent-deep-a12: rgba(45, 27, 105, 0.12);
+  --color-accent-deep-a15: rgba(45, 27, 105, 0.15);
+  --color-accent-r: 107;
+  --color-accent-g: 63;
+  --color-accent-b: 160;
+  --color-accent-neon-r: 180;
+  --color-accent-neon-g: 77;
+  --color-accent-neon-b: 255;
+
+  /* Typography */
+  --font-serif: 'Noto Serif JP', 'Playfair Display', 'Georgia', serif;
+  --font-sans: 'Space Grotesk', 'Helvetica Neue', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  --font-display: 'Playfair Display', 'Noto Serif JP', serif;
+
+  /* Z-indices */
+  --z-bg-pattern: 1;
+  --z-bg-deco: 2;
+  --z-typography: 3;
+  --z-cards: 10;
+  --z-labels: 15;
+  --z-floating: 20;
+  --z-overlay-grid: 90;
+  --z-overlay-scanline: 95;
+  --z-overlay-noise: 96;
+  --z-nav: 100;
+  --z-modal: 200;
+}

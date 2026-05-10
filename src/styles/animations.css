@@ -1,0 +1,121 @@
+@keyframes glitch-1 {
+  0% { clip-path: inset(40% 0 61% 0); transform: translate(-3px, 2px) skewX(-2deg); }
+  10% { clip-path: inset(8% 0 75% 0); transform: translate(4px, -1px) skewX(1deg); }
+  20% { clip-path: inset(55% 0 20% 0); transform: translate(-5px, 3px) skewX(-3deg); }
+  30% { clip-path: inset(15% 0 70% 0); transform: translate(3px, -2px) skewX(2deg); }
+  40% { clip-path: inset(72% 0 5% 0); transform: translate(-2px, 1px) skewX(-1deg); }
+  50% { clip-path: inset(30% 0 45% 0); transform: translate(5px, -3px) skewX(3deg); }
+  60% { clip-path: inset(65% 0 12% 0); transform: translate(-4px, 2px) skewX(-2deg); }
+  70% { clip-path: inset(3% 0 82% 0); transform: translate(2px, -1px) skewX(1deg); }
+  80% { clip-path: inset(48% 0 35% 0); transform: translate(-3px, 3px) skewX(-1deg); }
+  90% { clip-path: inset(20% 0 55% 0); transform: translate(4px, -2px) skewX(2deg); }
+  100% { clip-path: inset(40% 0 61% 0); transform: translate(-3px, 2px) skewX(-2deg); }
+}
+
+@keyframes glitch-2 {
+  0% { clip-path: inset(25% 0 50% 0); transform: translate(4px, -2px) skewX(2deg); }
+  10% { clip-path: inset(60% 0 15% 0); transform: translate(-3px, 3px) skewX(-3deg); }
+  20% { clip-path: inset(10% 0 70% 0); transform: translate(5px, -1px) skewX(1deg); }
+  30% { clip-path: inset(45% 0 35% 0); transform: translate(-4px, 2px) skewX(-2deg); }
+  40% { clip-path: inset(80% 0 2% 0); transform: translate(3px, -3px) skewX(3deg); }
+  50% { clip-path: inset(5% 0 85% 0); transform: translate(-5px, 1px) skewX(-1deg); }
+  60% { clip-path: inset(35% 0 40% 0); transform: translate(2px, -2px) skewX(2deg); }
+  70% { clip-path: inset(70% 0 10% 0); transform: translate(-3px, 3px) skewX(-2deg); }
+  80% { clip-path: inset(18% 0 60% 0); transform: translate(4px, -1px) skewX(1deg); }
+  90% { clip-path: inset(52% 0 28% 0); transform: translate(-2px, 2px) skewX(-3deg); }
+  100% { clip-path: inset(25% 0 50% 0); transform: translate(4px, -2px) skewX(2deg); }
+}
+
+@keyframes glitch-skew {
+  0% { transform: skewX(0deg); }
+  10% { transform: skewX(-2deg); }
+  20% { transform: skewX(3deg); }
+  30% { transform: skewX(-1deg); }
+  40% { transform: skewX(0deg); }
+  50% { transform: skewX(2deg); }
+  60% { transform: skewX(-3deg); }
+  70% { transform: skewX(1deg); }
+  80% { transform: skewX(-2deg); }
+  90% { transform: skewX(0deg); }
+  100% { transform: skewX(0deg); }
+}
+
+@keyframes scanline-scroll {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 200vh; }
+}
+
+@keyframes noise-jitter {
+  0% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -8%); }
+  20% { transform: translate(8%, 5%); }
+  30% { transform: translate(-10%, 3%); }
+  40% { transform: translate(5%, -10%); }
+  50% { transform: translate(-3%, 8%); }
+  60% { transform: translate(10%, -5%); }
+  70% { transform: translate(-8%, 10%); }
+  80% { transform: translate(3%, -3%); }
+  90% { transform: translate(-5%, 5%); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes flicker {
+  0%, 89%, 91%, 93%, 95%, 100% { opacity: 1; }
+  90% { opacity: 0.85; }
+  92% { opacity: 0.92; }
+  94% { opacity: 0.78; }
+}
+
+@keyframes float-drift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes line-extend {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+@keyframes line-extend-y {
+  0% { transform: scaleY(0); }
+  100% { transform: scaleY(1); }
+}
+
+@keyframes text-reveal {
+  0% { clip-path: inset(0 100% 0 0); }
+  100% { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes text-reveal-left {
+  0% { clip-path: inset(0 0 0 100%); }
+  100% { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 rgba(var(--color-accent-neon-r), var(--color-accent-neon-g), var(--color-accent-neon-b), 0); }
+  50% { box-shadow: 0 0 30px var(--color-accent-a15); }
+}
+
+@keyframes tear-in {
+  0% { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); }
+  100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+}
+
+@keyframes vhs-tracking {
+  0% { transform: translateX(0); }
+  2% { transform: translateX(-8px); }
+  4% { transform: translateX(0); }
+  96% { transform: translateX(0); }
+  98% { transform: translateX(5px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes diagonal-slide {
+  0% { transform: translate(-100%, 100%); }
+  100% { transform: translate(0, 0); }
+}

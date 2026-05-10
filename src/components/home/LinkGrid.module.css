@@ -1,0 +1,203 @@
+.gridWrapper {
+  padding: 0 60px 100px;
+  position: relative;
+  z-index: var(--z-cards);
+}
+
+/* Section header — magazine chapter style */
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 40px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.sectionLeft {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.sectionNum {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--color-violet-light);
+  opacity: 0.6;
+}
+
+.sectionTitleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sectionTitle {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.sectionSubtitle {
+  font-family: var(--font-serif);
+  font-size: 0.6rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.15em;
+}
+
+.sectionLine {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--color-border),
+    transparent
+  );
+}
+
+.sectionCount {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.15em;
+}
+
+.sectionPage {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 900;
+  color: var(--color-text-primary);
+  opacity: 0.15;
+  letter-spacing: 0.05em;
+}
+
+/* Bento grid - asymmetric with varied gaps */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(160px, auto);
+  grid-auto-flow: dense;
+  gap: 3px;
+}
+
+/* Bottom decoration */
+.bottomDeco {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 48px;
+  padding-top: 16px;
+}
+
+.bottomLabel {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.bottomLine {
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
+}
+
+/* Colophon — magazine footer */
+.colophon {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 60px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border);
+}
+
+.colophonLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.colophonTitle {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--color-text-primary);
+  opacity: 0.12;
+  letter-spacing: 0.15em;
+}
+
+.colophonSub {
+  font-family: var(--font-serif);
+  font-size: 0.55rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.1em;
+  opacity: 0.5;
+}
+
+.colophonRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.colophonMeta {
+  font-family: var(--font-mono);
+  font-size: 0.45rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.18em;
+  opacity: 0.4;
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .gridWrapper {
+    padding: 0 32px 80px;
+  }
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+  }
+
+  .gridWrapper {
+    padding: 0 16px 60px;
+  }
+
+  .sectionHeader {
+    flex-wrap: wrap;
+  }
+
+  .sectionPage {
+    display: none;
+  }
+
+  .colophon {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .colophonRight {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
