@@ -195,6 +195,77 @@ Input: RGB(107, 63, 160)
 
 All UI elements reference CSS custom properties, so changing the accent color in the console updates the entire site instantly.
 
+## Docker Deployment
+
+### Image
+
+```
+docker.io/vbblszh0338735/linkverse:v1.0.1
+```
+
+### Quick Run
+
+```bash
+docker run -d \
+  --name linkverse \
+  -p 3001:3001 \
+  -v linkverse-data:/app/server/data \
+  vbblszh0338735/linkverse:v1.0.1
+```
+
+Open `http://localhost:3001` in your browser.
+
+### Environment Variables
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `PORT` | `3001` | Server listen port |
+
+### Docker Compose
+
+```yaml
+services:
+  linkverse:
+    image: vbblszh0338735/linkverse:v1.0.1
+    container_name: linkverse
+    ports:
+      - "3001:3001"
+    volumes:
+      - linkverse-data:/app/server/data
+    restart: unless-stopped
+
+volumes:
+  linkverse-data:
+```
+
+```bash
+docker compose up -d
+```
+
+### Build from Source
+
+```bash
+git clone https://github.com/alsdhkauuhw/LinkVerse.git
+cd LinkVerse
+docker buildx build --platform linux/amd64 -t linkverse:local .
+docker run -d -p 3001:3001 -v linkverse-data:/app/server/data linkverse:local
+```
+
+## Kubernetes Deployment
+
+K8s manifests are in the `k8s/` directory.
+
+```bash
+# Apply all resources (namespace, PVC, deployment, service)
+kubectl apply -f k8s/deployment.yaml
+
+# Check status
+kubectl get pods -n linkverse
+kubectl get svc -n linkverse
+```
+
+The service is exposed via **NodePort 30082**. Access the site at `http://<node-ip>:30082`.
+
 ## License
 
 MIT
